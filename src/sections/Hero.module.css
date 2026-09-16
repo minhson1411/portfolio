@@ -1,0 +1,197 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(7rem, 5rem + 8vw, 10rem) var(--gutter) clamp(3.5rem, 2rem + 5vw, 6rem);
+  overflow: clip;
+}
+
+/* The mass sits behind and to the right of the statement on wide screens, so it
+   never competes with the type. On narrow screens it drops behind the copy at
+   reduced presence. */
+.canvasFrame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.canvasFrame::after {
+  /* Softens the canvas into the page on the two edges that matter: the left,
+     where it meets the statement, and the top, where it would otherwise run
+     into the navigation. The mass reads as emerging from the page rather than
+     as an embedded viewport. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--ground) 0%,
+      color-mix(in srgb, var(--ground) 62%, transparent) 9%,
+      transparent 22%
+    ),
+    linear-gradient(
+      to right,
+      var(--ground) 0%,
+      color-mix(in srgb, var(--ground) 55%, transparent) 24%,
+      transparent 46%
+    );
+  pointer-events: none;
+}
+
+.copy {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 44rem;
+  will-change: transform, opacity;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.title {
+  font-size: var(--t-display);
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.titleLine {
+  display: block;
+}
+
+.lede {
+  font-size: var(--t-lead);
+  line-height: 1.42;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  text-wrap: pretty;
+  margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-invert);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  /* No transform here: the magnetic hook owns this element's transform, and a
+     CSS hover translate would be clobbered by it mid-interaction. */
+  transition: background var(--dur) var(--ease-out);
+}
+
+.primary:hover {
+  background: var(--accent);
+}
+
+.secondary {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-block: 0.3rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.secondary::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.secondary:hover {
+  color: var(--ink);
+}
+
+.secondary:hover::after {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.meta {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(3rem, 2rem + 5vw, 6rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.metaItem {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 62rem) {
+  .canvasFrame {
+    inset: 4% -8% 2% 42%;
+  }
+  .meta {
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 61.99rem) {
+  /* Narrow screens get a deliberately different composition rather than the
+     desktop one squeezed down: the mass takes the top band at full presence,
+     the statement sits below it, and the two never overlap. */
+  .hero {
+    align-content: end;
+    padding-top: max(44vh, 19rem);
+  }
+
+  .canvasFrame {
+    inset: 0 -14% auto -14%;
+    height: 50vh;
+  }
+
+  .canvasFrame::after {
+    background: linear-gradient(to bottom, transparent 38%, var(--ground) 94%);
+  }
+
+  .meta {
+    margin-top: clamp(2rem, 1.5rem + 3vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    will-change: auto;
+  }
+}

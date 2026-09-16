@@ -1,0 +1,106 @@
+.contact {
+  border-top: 1px solid var(--line);
+  background: var(--ground-warm);
+  padding-top: var(--section-y);
+}
+
+.inner {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  padding-bottom: clamp(3rem, 2rem + 5vw, 6rem);
+  position: relative;
+}
+
+.title {
+  font-size: var(--t-h1);
+  max-width: 12ch;
+}
+
+.body {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  transition:
+    background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ink-invert);
+}
+
+.portrait {
+  margin-top: 1rem;
+}
+
+.portrait img {
+  width: clamp(7rem, 5rem + 9vw, 11rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.portrait img:hover {
+  filter: grayscale(0) contrast(1);
+}
+
+/* ---- Footer ---- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.75rem;
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 62rem) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: 4rem;
+  }
+  .portrait {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    margin-top: 0;
+    justify-self: end;
+  }
+}

@@ -1,0 +1,112 @@
+.experience {
+  border-top: 1px solid var(--line-soft);
+}
+
+.roles {
+  display: grid;
+}
+
+.role {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Identity column ---- */
+.aside {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+  object-fit: contain;
+  background: var(--ink-invert);
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  padding: 0.35rem;
+}
+
+.company {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.location,
+.title,
+.period {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.title {
+  color: var(--ink);
+}
+
+.period {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--accent);
+}
+
+/* ---- Bullets ---- */
+.bullets {
+  display: grid;
+  gap: clamp(0.85rem, 0.7rem + 0.5vw, 1.15rem);
+  max-width: 68ch;
+}
+
+.bullet {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  font-size: var(--t-body);
+  line-height: 1.62;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.bulletIndex {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  padding-top: 0.45em;
+}
+
+@media (min-width: 62rem) {
+  .role {
+    grid-template-columns: 17rem 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .aside {
+    position: sticky;
+    top: 7rem;
+    /* Keeps the company in view while its bullets scroll past, which is what
+       makes a long record readable without collapsing any of it. */
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aside {
+    position: static;
+  }
+}
