@@ -1,0 +1,20 @@
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Descenders would be clipped by the mask without this. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transform: none !important;
+    will-change: auto;
+  }
+}

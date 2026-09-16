@@ -1,0 +1,78 @@
+/* ============================================================
+   Design tokens — light editorial
+   Contrast on --ground (#F7F6F3), verified:
+     ink 17.59:1 · soft 4.57:1 · muted 5.29:1 · accent 5.03:1
+   Every one of these clears WCAG AA for normal text. Text never uses anything
+   lighter; --line-* are for hairlines only and never carry glyphs.
+   ============================================================ */
+
+:root {
+  /* — Surface — */
+  --ground: #f7f6f3;
+  --ground-warm: #f1efe9;
+  --ground-deep: #e9e6de;
+  --ink-invert: #fbfaf8;
+
+  /* — Ink — */
+  --ink: #101012;
+  --ink-muted: #6a665e;
+  --ink-soft: #747065;
+
+  /* — Accent (used sparingly: one signal colour) — */
+  --accent: #b4471f;
+  --accent-deep: #8f3516;
+  --accent-wash: rgba(180, 71, 31, 0.08);
+
+  /* — Lines — */
+  --line: rgba(16, 16, 18, 0.12);
+  --line-soft: rgba(16, 16, 18, 0.07);
+  --line-strong: rgba(16, 16, 18, 0.26);
+
+  /* — Type — */
+  --font-display: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid scale — min at 360px, max at 1440px */
+  --t-display: clamp(3.25rem, 1.2rem + 9.1vw, 9.5rem);
+  --t-h1: clamp(2.5rem, 1.35rem + 5.1vw, 6rem);
+  --t-h2: clamp(1.9rem, 1.3rem + 2.7vw, 3.75rem);
+  --t-h3: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+  --t-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  --t-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --t-small: 0.875rem;
+  --t-label: 0.6875rem;
+
+  --lh-tight: 0.92;
+  --lh-snug: 1.06;
+  --lh-body: 1.6;
+  --track-label: 0.16em;
+  --track-tight: -0.035em;
+
+  /* — Space — */
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 4.5rem);
+  --section-y: clamp(5rem, 3rem + 9vw, 11rem);
+  --stack: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --maxw: 1440px;
+  --measure: 62ch;
+
+  /* — Motion — */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.24s;
+  --dur: 0.5s;
+  --dur-slow: 0.9s;
+
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-nav: 50;
+  --z-cursor: 999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}

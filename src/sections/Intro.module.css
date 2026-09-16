@@ -1,0 +1,69 @@
+.intro {
+  border-top: 1px solid var(--line-soft);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+}
+
+.copy {
+  display: grid;
+  gap: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  max-width: var(--measure);
+}
+
+.statement {
+  font-size: var(--t-h2);
+  max-width: 16ch;
+  margin-bottom: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+}
+
+.para {
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.para strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.portrait {
+  margin: 0;
+  max-width: 14rem;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 2px;
+  /* The source is a cut-out portrait; without this it ends on a hard crop
+     line. Dissolving the lower edge into the page also echoes the hero. */
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  /* Desaturated by default so the portrait sits inside the editorial palette
+     rather than pulling focus from the statement beside it. */
+  filter: grayscale(1) contrast(1.04);
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+
+.portrait img:hover {
+  filter: grayscale(0) contrast(1);
+}
+
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: 12rem 1fr 14rem;
+    gap: 4rem;
+    align-items: start;
+  }
+  .portrait {
+    order: 3;
+    max-width: none;
+  }
+}
