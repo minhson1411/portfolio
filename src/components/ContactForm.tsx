@@ -1,5 +1,6 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { sendMessage, type ContactMessage, type SendResult } from '../lib/contact'
+import { onEnquiry } from '../lib/enquiry'
 import styles from './ContactForm.module.css'
 
 type Field = keyof ContactMessage
@@ -30,6 +31,25 @@ export function ContactForm() {
   const form = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
+
+  // A "talk to me" button elsewhere on the page starts the message, but never
+  // replaces something the visitor wrote.
+  const starter = useRef('')
+  useEffect(
+    () =>
+      onEnquiry((topic) => {
+        const el = form.current
+        const message = el?.querySelector<HTMLTextAreaElement>('[name="message"]')
+        if (!el || !message) return
+        if (!message.value.trim() || message.value === starter.current) {
+          starter.current = topic ? `I’m interested in this use case: ${topic}.\n\nMy business: ` : ''
+          message.value = starter.current
+        }
+        setStatus('idle')
+        el.querySelector<HTMLElement>('[name="name"]')?.focus({ preventScroll: true })
+      }),
+    [],
+  )
 
   const validate = (field: Field, value: string) =>
     setErrors((prev) => ({ ...prev, [field]: check(field, value) }))

@@ -77,14 +77,14 @@ export function Hero() {
           <div className={styles.actions}>
             <a
               ref={magnet}
-              href="#work"
+              href="#use-cases"
               className="btn btn-solid"
               onClick={(e) => {
                 e.preventDefault()
-                scrollTo('#work')
+                scrollTo('#use-cases')
               }}
             >
-              Selected work
+              See what I can automate
             </a>
             <a
               href="#contact"

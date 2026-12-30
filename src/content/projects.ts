@@ -1,6 +1,9 @@
 // Projects condensed from the experience bullets in experience.ts, plus personal
 // projects. `roleId` links a project to the job it belongs to; personal projects
 // have none.
+//
+// Describe client work by what it does. Never use a company's internal project or
+// product name here, in `id`s included: they end up in the published files.
 
 export type Project = {
   id: string
@@ -24,14 +27,14 @@ export type Project = {
 
 export const featured: Project[] = [
   {
-    id: 'device-copilot',
+    id: 'device-support',
     index: '01',
-    title: 'Medical Device AI Copilot',
+    title: 'AI Troubleshooting Assistant for Medical Devices',
     roleId: 'epic-medical',
     org: 'Epic Medical',
     year: '2026 — Present',
     summary:
-      'A production copilot that guides clinicians through medical device troubleshooting by chat, voice and QR scan.',
+      'A production AI assistant that guides clinicians through medical device troubleshooting by chat, voice and QR scan.',
     metric: { value: '~17×', label: 'lower response latency' },
     stack: ['LangGraph', 'LangChain', 'Claude', 'AWS Bedrock', 'ChromaDB', 'PostgreSQL', 'FastAPI', 'WebRTC', 'Amazon Polly'],
     detail:
@@ -134,7 +137,7 @@ export const featured: Project[] = [
     metric: { value: '3,000+', label: 'users supported' },
     stack: ['FastAPI', 'Milvus', 'Kafka'],
     detail:
-      'FastAPI services update the Milvus vector database and integrate the ChatbotAI model into the website, with Kafka handling real-time data processing.',
+      'FastAPI services update the Milvus vector database and integrate an AI chatbot into the website, with Kafka handling real-time data processing.',
   },
   {
     id: 'grasp-detection',

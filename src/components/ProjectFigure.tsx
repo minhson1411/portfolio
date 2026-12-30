@@ -14,7 +14,7 @@ function routes(paths: string[]) {
 
 const figures: Record<string, ReactNode> = {
   // Chat, voice and QR in; a master agent; one verified answer out.
-  'device-copilot': (
+  'device-support': (
     <>
       {routes(['M74 28C122 28 116 80 158 80', 'M74 80H158', 'M74 132C122 132 116 80 158 80', 'M202 80H254'])}
       {[28, 80, 132].map((y) => (

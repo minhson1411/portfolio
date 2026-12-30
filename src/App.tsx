@@ -3,6 +3,7 @@ import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
 import { Intro } from './sections/Intro'
 import { Systems } from './sections/Systems'
+import { UseCases } from './sections/UseCases'
 import { Work } from './sections/Work'
 import { Experience } from './sections/Experience'
 import { Stack } from './sections/Stack'
@@ -35,6 +36,7 @@ export function App() {
         <Hero />
         <Intro />
         <Systems />
+        <UseCases />
         <Work />
         <Experience />
         <Stack />

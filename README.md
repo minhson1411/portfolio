@@ -62,4 +62,6 @@ legacy/           The previous static site, kept for reference
   shapes in `three/systemShapes.ts`. The avatar plays
   `assets/audio/avatar-voice.wav`; if you replace it, update `avatarScript` to
   match the new words.
+- The use cases in `content/useCases.ts` are example scenarios, not past projects.
+  The `trust` list is the exception: every line there must match `experience.ts`.
 - `prefers-reduced-motion` stops the 3D movement, reveals and card tilt.

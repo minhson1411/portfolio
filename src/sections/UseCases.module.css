@@ -1,0 +1,342 @@
+.cases {
+  overflow: clip;
+  --glow:
+    radial-gradient(52rem 40rem at 10% 18%, rgb(var(--glow-blue) / 0.6), transparent),
+    radial-gradient(44rem 36rem at 96% 40%, rgb(var(--glow-ember) / 0.34), transparent),
+    radial-gradient(54rem 44rem at 30% 84%, rgb(var(--glow-blue) / 0.5), transparent);
+}
+
+/* ---- The day, midnight to midnight ---- */
+.day {
+  position: relative;
+  height: clamp(5rem, 4rem + 4vw, 8rem);
+  border-radius: var(--r-lg);
+  background: linear-gradient(
+    90deg,
+    #0f1830 0%,
+    #1b2a4b 18%,
+    #a85a44 27%,
+    #6f8fe6 38%,
+    #8fabf5 50%,
+    #6f8fe6 64%,
+    #b8604a 76%,
+    #1b2a4b 86%,
+    #0f1830 100%
+  );
+}
+.day svg {
+  width: 100%;
+  height: 100%;
+}
+.day path {
+  fill: none;
+  stroke: rgb(248 243 236 / 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+.sun {
+  position: absolute;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 50%;
+  background: #ffe2c9;
+  box-shadow: 0 0 0 0.5rem rgb(255 226 201 / 0.25), 0 0 3rem 0.75rem rgb(255 190 140 / 0.7);
+  transition:
+    left 0.9s var(--ease-out),
+    top 0.9s var(--ease-out),
+    background-color 0.9s var(--ease-out),
+    box-shadow 0.9s var(--ease-out);
+}
+.sun[data-night] {
+  background: var(--periwinkle);
+  box-shadow: 0 0 0 0.5rem rgb(183 197 248 / 0.14), 0 0 2.5rem 0.4rem rgb(120 145 240 / 0.7);
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.picker button {
+  min-height: 4rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.picker button span {
+  display: block;
+  font-size: var(--t-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.picker button:hover {
+  border-color: var(--line-strong);
+}
+.picker button[aria-pressed='true'] {
+  color: var(--navy);
+  background: var(--cream);
+}
+.picker button[aria-pressed='true'] span {
+  color: #435072;
+}
+
+/* ---- Scenario ---- */
+.scenario {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.title {
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.body {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.about h4 {
+  margin: 1.5rem 0 0.6rem;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--periwinkle);
+}
+.handover {
+  max-width: 46ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.ask {
+  margin-top: 1.75rem;
+}
+
+.stage {
+  display: grid;
+  border-radius: var(--r-lg);
+}
+.chat,
+.work {
+  padding: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.stage h4 {
+  margin-bottom: 1.25rem;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.stage li {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.stage li[data-shown] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.chat ol {
+  display: grid;
+  gap: 0.9rem;
+}
+.chat li {
+  max-width: 88%;
+}
+.chat li span {
+  font-size: var(--t-micro);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.chat li p {
+  margin-top: 0.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 4px 18px 18px;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  background: rgb(183 197 248 / 0.18);
+}
+.chat li:not([data-kind='person']) {
+  justify-self: end;
+  text-align: right;
+}
+.chat li:not([data-kind='person']) p {
+  border-radius: 18px 4px 18px 18px;
+  text-align: left;
+  color: var(--navy);
+  background: var(--periwinkle);
+}
+/* A person from the business: warm, so the handover is easy to spot. */
+.chat li[data-kind='human'] p {
+  background: #ffc3a6;
+}
+
+.work ol {
+  position: relative;
+  display: grid;
+  gap: 1.15rem;
+}
+.work li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.work li strong {
+  font-weight: 600;
+}
+.work li p {
+  color: var(--text-muted);
+}
+.work li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--periwinkle);
+}
+/* Joins a step to the next one once that has played. */
+.work li:has(+ li[data-shown])::after {
+  content: '';
+  position: absolute;
+  left: 0.34rem;
+  top: 1.35em;
+  bottom: -1.2rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+.work li[data-latest]::before {
+  background: #ff9468;
+  animation: working 1.1s ease-out infinite;
+}
+@keyframes working {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 148 104 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 0.7rem rgb(255 148 104 / 0);
+  }
+}
+.replay {
+  align-self: start;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: var(--t-small);
+}
+
+/* ---- Trust and next steps ---- */
+.why,
+.start {
+  display: grid;
+  gap: 2rem;
+  padding-top: clamp(4rem, 3rem + 4vw, 7rem);
+}
+.why dl {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 1rem + 3vw, 4rem);
+  margin: 0;
+}
+.why dt {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.why dd {
+  margin: 0.4rem 0 0;
+  max-width: 46ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.start ol {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 1rem + 3vw, 4rem);
+}
+.start li span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--periwinkle);
+}
+.start h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.start li p {
+  margin-top: 0.4rem;
+  max-width: 40ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.start > button {
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .picker {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stage {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .work {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .start ol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 62rem) {
+  .picker {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .why {
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+  .why dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 75rem) {
+  .scenario {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    gap: 4rem;
+  }
+  /* Tall enough for the longest scenario, so switching does not move the page. */
+  .stage {
+    min-height: 36rem;
+  }
+}
