@@ -1,20 +1,10 @@
 .mask {
-  display: inline-block;
+  display: block;
   overflow: hidden;
-  vertical-align: bottom;
-  /* Descenders would be clipped by the mask without this. */
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  /* Room for descenders and side bearings, which the mask would clip. */
+  padding: 0.05em 0.05em 0.2em;
+  margin: -0.05em -0.05em -0.2em;
 }
-
 .inner {
-  display: inline-block;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .inner {
-    transform: none !important;
-    will-change: auto;
-  }
+  display: block;
 }

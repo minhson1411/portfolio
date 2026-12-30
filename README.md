@@ -1,64 +1,61 @@
-# Michael Nguyen — Portfolio
+# Michael Nguyen: Portfolio
 
-An AI engineering portfolio: React + TypeScript, with a WebGL liquid object in the hero.
+React + TypeScript + Vite, with a three.js hero scene and a contact form stored
+in Supabase. It runs on the free tiers of Vercel and Supabase.
 
 ```bash
 npm install
 npm run dev        # dev server
-npm run build      # production build -> dist/
+npm run build      # type-check and build to dist/
 npm run preview    # serve the build locally
-npm run typecheck
 ```
 
-`dist/` is a static bundle with a relative base path, so it works from a domain
-root, a sub-path, or the filesystem. Deployment is not wired up — see the note at
-the top of `index.html` for the three URLs to update for your host.
+## Set up the contact form (Supabase)
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and run it once.
+3. Copy the **Project URL** and the **publishable** key from the project's API
+   settings. Never use the secret or `service_role` key in this app.
+4. For local use, copy `.env.example` to `.env.local` and fill in both values.
+
+Messages appear in **Table Editor > contact_messages**. Visitors can only add a
+message; they cannot read, change or delete any. The database also limits how
+many arrive per hour. Until both values are set, the form points people to
+LinkedIn instead.
+
+Supabase pauses free projects that go unused for a while. If the form stops
+working, open the Supabase dashboard and restore the project.
+
+## Deploy (Vercel)
+
+1. Push this repository to GitHub and import it at [vercel.com/new](https://vercel.com/new).
+   Vercel detects Vite, so the default settings are correct.
+2. Under **Environment Variables**, add `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY`.
+3. Deploy. If you add or change a variable later, redeploy to apply it.
+4. Replace the canonical, `og:url` and `twitter:url` addresses in `index.html`
+   with your `vercel.app` address.
 
 ## Layout
 
 ```
 src/
-├── content/      All copy as typed data — the single source of truth
+├── content/      All resume text as typed data: edit here to change the site
 ├── sections/     One component per page section
-├── components/   Shared UI (nav, cursor, reveal, section headings)
-├── three/        WebGL scene + GLSL shaders
-├── hooks/        Motion preference, device tier, magnetic pointer
-├── lib/          Scroll, pointer and cross-frame animation state
-└── styles/       Design tokens + global stylesheet
-legacy/           The previous static site, kept intact for reference
+├── components/   Nav, contact form, project diagrams, reveal animation
+├── three/        Hero portrait and the 3D scene around it
+├── hooks/        Reduced motion, device tier, card tilt, magnetic button
+├── lib/          Scroll, pointer, contact request
+└── styles/       Design tokens and global styles
+supabase/         Database schema for the contact form
+legacy/           The previous static site, kept for reference
 ```
 
-### Content
+## Notes
 
-Everything written on the page lives in `src/content/`. Components hold no copy.
-`experience.ts` was generated from the previous site so the bullets are verbatim;
-`projects.ts` is derived from those bullets and links each project back to the
-role it was built in via `roleId`. Nothing in `content/` is invented — edit these
-files to change the site's text.
-
-### Motion
-
-One scroll source and one clock: Lenis owns scroll position, GSAP's ticker drives
-Lenis, ScrollTrigger reads from Lenis, and the WebGL canvas renders on demand
-from that same ticker. Scroll-linked values that shouldn't trigger React renders
-(hero progress, pointer position) live in `lib/viewState.ts` and `lib/pointer.ts`
-and are read inside animation frames.
-
-### The 3D layer
-
-An icosahedron with a custom vertex/fragment shader pair — domain-warped fBm
-displacement, normals re-derived on the GPU, Fresnel rim and a procedural sheen.
-No post-processing, no render targets, one draw call.
-
-It is code-split and only imported once the browser is idle, so it never blocks
-first paint. `hooks/useDeviceTier.ts` gates subdivision, DPR and particle count
-on device memory and cores rather than viewport width, and the scene stops
-rendering entirely when it scrolls out of view.
-
-### Accessibility
-
-Every text colour clears WCAG AA against the page background (the ratios are
-recorded in `styles/tokens.css`). `prefers-reduced-motion` disables the reveal,
-parallax and cursor, and freezes the 3D object while keeping it visible. The
-custom cursor is desktop-only and additive — the native cursor is never hidden.
-Without WebGL, a styled static fallback takes the object's place.
+- The portrait is a normal image. The 3D scene holds an invisible cut-out of the
+  same shape, which is how agents pass behind it. If you change the portrait's
+  size, update both `HeroCanvas.module.css` and `PORTRAIT` in `AgentScene.tsx`.
+- three.js loads after first paint and stops rendering when off screen. Without
+  WebGL the portrait is shown on its own.
+- `prefers-reduced-motion` stops the 3D movement, reveals and card tilt.

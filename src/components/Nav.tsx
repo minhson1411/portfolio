@@ -50,18 +50,25 @@ export function Nav() {
         toggle.current?.focus()
       }
     }
+    const main = document.getElementById('main')
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    if (main) main.inert = true
     panel.current?.querySelector('a')?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      if (main) main.inert = false
     }
   }, [open])
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     setOpen(false)
+    // The open menu makes the page inert, which would swallow the focus below.
+    const main = document.getElementById('main')
+    if (main) main.inert = false
+    history.replaceState(null, '', href)
     scrollTo(href)
     // Move focus to the landing section so keyboard users travel with the page.
     const target = document.querySelector(href)
@@ -72,11 +79,10 @@ export function Nav() {
   }
 
   return (
-    <header className={styles.header} data-condensed={condensed || undefined}>
-      <div className={styles.bar}>
+    <header className={styles.header}>
+      <div className={`glass ${styles.bar}`} data-condensed={condensed || undefined}>
         <a href="#top" className={styles.logo} onClick={(e) => go(e, '#top')}>
-          <span className={styles.logoName}>{site.fullName}</span>
-          <span className={styles.logoRole}>{site.role}</span>
+          {site.fullName}
         </a>
 
         <nav className={styles.links} aria-label="Sections">
@@ -86,7 +92,6 @@ export function Nav() {
                 <a
                   href={item.href}
                   className={styles.link}
-                  data-active={active === item.id || undefined}
                   aria-current={active === item.id ? 'true' : undefined}
                   onClick={(e) => go(e, item.href)}
                 >
@@ -105,7 +110,7 @@ export function Nav() {
           aria-controls="nav-panel"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={styles.toggleLabel}>{open ? 'Close' : 'Menu'}</span>
+          {open ? 'Close' : 'Menu'}
           <span className={styles.toggleIcon} data-open={open || undefined} aria-hidden="true">
             <i />
             <i />
@@ -113,33 +118,26 @@ export function Nav() {
         </button>
       </div>
 
-      <div
-        id="nav-panel"
-        ref={panel}
-        className={styles.panel}
-        data-open={open || undefined}
-        hidden={!open}
-      >
-        <ul className={styles.panelList}>
-          {nav.map((item, i) => (
-            <li key={item.id} style={{ '--i': i } as React.CSSProperties}>
-              <a href={item.href} onClick={(e) => go(e, item.href)}>
-                <span className={styles.panelIndex}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                {item.label}
+      {open && (
+        <div id="nav-panel" ref={panel} className={styles.panel}>
+          <ul className={styles.panelList}>
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={item.href} onClick={(e) => go(e, item.href)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.panelFoot}>
+            {site.socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label}
               </a>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.panelFoot}>
-          {site.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label} ↗
-            </a>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }

@@ -46,7 +46,7 @@ export function initScroll(): () => void {
 
 export function scrollTo(target: string | HTMLElement) {
   if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: 1.2 })
+    lenis.scrollTo(target, { offset: 0, duration: 1.2, force: true })
     return
   }
   const el = typeof target === 'string' ? document.querySelector(target) : target

@@ -4,20 +4,18 @@ export type Tier = 'none' | 'low' | 'mid' | 'high'
 
 export type DeviceProfile = {
   tier: Tier
-  /** Icosahedron subdivision for the liquid object. */
-  detail: number
   /** Upper bound for the renderer's device pixel ratio. */
   dpr: [number, number]
-  /** Particle count around the object. */
-  particles: number
+  /** Node count in the hero network. */
+  nodes: number
   /** Whether the pointer is fine enough for cursor/hover affordances. */
   finePointer: boolean
 }
 
 const PROFILES: Record<Exclude<Tier, 'none'>, Omit<DeviceProfile, 'tier' | 'finePointer'>> = {
-  low: { detail: 24, dpr: [1, 1], particles: 0 },
-  mid: { detail: 48, dpr: [1, 1.5], particles: 90 },
-  high: { detail: 96, dpr: [1, 1.75], particles: 180 },
+  low: { dpr: [1, 1.5], nodes: 150 },
+  mid: { dpr: [1, 1.75], nodes: 220 },
+  high: { dpr: [1, 2], nodes: 300 },
 }
 
 function webglSupported(): boolean {
@@ -42,7 +40,7 @@ function detect(): DeviceProfile {
     typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
   if (typeof window === 'undefined' || !webglSupported()) {
-    return { tier: 'none', detail: 0, dpr: [1, 1], particles: 0, finePointer: false }
+    return { tier: 'none', dpr: [1, 1], nodes: 0, finePointer }
   }
 
   const nav = navigator as Navigator & { deviceMemory?: number; hardwareConcurrency?: number }

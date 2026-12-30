@@ -1,5 +1,5 @@
 // Identity, meta and contact details — all carried over from the previous site.
-import portrait from '../assets/imgs/perfil.png'
+import portrait from '../assets/imgs/portrait.webp'
 import contactPortrait from '../assets/imgs/footer.jpeg'
 
 export const site = {
