@@ -1,0 +1,65 @@
+/* ============================================================
+   Design tokens: luminous navy, electric blue, one warm glow.
+   --text-* are for navy surfaces; [data-tone='light'] remaps the
+   same names for the ice-blue section, so components never need
+   to know which surface they are on.
+   ============================================================ */
+:root {
+  --navy: #14203a;
+  --navy-raised: #1b2a4b;
+  --electric: #3452f7;
+  --glow-blue: 34 58 214;
+  --glow-ember: 206 92 58;
+  --glow-ice: 122 150 224;
+  --periwinkle: #b7c5f8;
+  --cream: #f8f3ec;
+
+  --surface: var(--navy);
+  --text: var(--cream);
+  --text-muted: #cad4ee;
+  --accent: var(--periwinkle);
+  --line: rgb(183 197 248 / 0.2);
+  --line-strong: rgb(183 197 248 / 0.45);
+  --danger: #ffb4a3;
+  --success: #a9efcf;
+
+  /* Glass */
+  --glass: linear-gradient(140deg, rgb(183 197 248 / 0.17), rgb(183 197 248 / 0.06) 55%, rgb(183 197 248 / 0.1));
+  --glass-edge: rgb(214 223 255 / 0.24);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 24px 60px -28px rgb(4 9 28 / 0.75);
+  --glass-blur: blur(18px) saturate(1.15);
+
+  --font: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-display: clamp(3.5rem, 1.6rem + 7.4vw, 8.25rem);
+  --t-h1: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --t-h2: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --t-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --t-lead: clamp(1.125rem, 1.04rem + 0.35vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-micro: 0.8125rem;
+
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --section-y: clamp(5rem, 3.5rem + 6.5vw, 10rem);
+  --maxw: 1440px;
+  --r-lg: 28px;
+  --r-md: 18px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.45s;
+
+  --z-content: 1;
+  --z-nav: 50;
+  --z-skip: 100;
+}
+
+[data-tone='light'] {
+  --surface: #e6ecfc;
+  --text: #14203a;
+  --text-muted: #435072;
+  --accent: #2b43d6;
+  --line: rgb(20 32 58 / 0.16);
+  --line-strong: rgb(20 32 58 / 0.4);
+}

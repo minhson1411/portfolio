@@ -1,0 +1,10 @@
+.mask {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders and side bearings, which the mask would clip. */
+  padding: 0.05em 0.05em 0.2em;
+  margin: -0.05em -0.05em -0.2em;
+}
+.inner {
+  display: block;
+}

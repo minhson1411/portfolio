@@ -1,0 +1,165 @@
+.work {
+  overflow: clip;
+  --glow:
+    radial-gradient(50rem 44rem at 6% 16%, rgb(var(--glow-blue) / 0.62), transparent),
+    radial-gradient(38rem 34rem at 96% 34%, rgb(var(--glow-ember) / 0.38), transparent),
+    radial-gradient(48rem 46rem at 70% 58%, rgb(var(--glow-blue) / 0.55), transparent),
+    radial-gradient(44rem 34rem at 0% 82%, rgb(var(--glow-ice) / 0.32), transparent);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+}
+.cell {
+  display: grid;
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 1rem + 1.6vw, 2.5rem);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+/* The light that slides across the glass as the card tilts. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgb(214 223 255 / 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.card:hover::before {
+  opacity: 1;
+}
+.card > * {
+  position: relative;
+}
+
+.figure {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+.title {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.meta {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: var(--t-small);
+}
+.metric {
+  margin-top: 1.25rem;
+  font-size: var(--t-body);
+  color: var(--periwinkle);
+}
+.metric strong {
+  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--cream);
+  margin-right: 0.35rem;
+}
+.summary {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.detail {
+  margin-top: 0.75rem;
+  max-width: 68ch;
+  font-size: var(--t-small);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.foot {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.also {
+  padding-top: clamp(4rem, 3rem + 4vw, 7rem);
+}
+.alsoTitle {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  padding-bottom: 1.5rem;
+}
+.alsoList {
+  display: grid;
+  column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
+.alsoList li {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.alsoList h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.alsoSummary {
+  margin-top: 0.4rem;
+  max-width: 58ch;
+  font-size: var(--t-small);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.alsoMeta {
+  margin-top: 0.6rem;
+  font-size: var(--t-micro);
+  color: var(--periwinkle);
+}
+
+@media (min-width: 48rem) {
+  .alsoList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cell {
+    grid-column: span 6;
+  }
+  .cell:nth-child(4n + 1) {
+    grid-column: span 7;
+  }
+  .cell:nth-child(4n + 2) {
+    grid-column: span 5;
+  }
+  .cell:nth-child(3) {
+    grid-column: span 5;
+  }
+  .cell:nth-child(4) {
+    grid-column: span 7;
+  }
+}
+@media (min-width: 80rem) {
+  .alsoList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

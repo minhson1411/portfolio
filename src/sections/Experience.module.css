@@ -1,0 +1,85 @@
+/* The one light surface on the page: this is the long read. */
+.experience {
+  border-radius: clamp(1.75rem, 4vw, 4rem);
+  --glow:
+    radial-gradient(44rem 36rem at 100% 0%, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(50rem 44rem at 0% 70%, rgb(150 172 250 / 0.38), transparent);
+}
+
+.experience::before {
+  mask-image: none;
+}
+
+.role {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+.role:last-child {
+  padding-bottom: 0;
+}
+.aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.logo {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 0.5rem;
+  object-fit: contain;
+  background: #fff;
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 24px -14px rgb(20 32 58 / 0.45);
+}
+.company {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.title {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.period {
+  margin-top: 0.35rem;
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+
+.bullets {
+  display: grid;
+  gap: 1rem;
+  max-width: 70ch;
+}
+.bullets li {
+  position: relative;
+  padding-left: 1.5rem;
+  text-wrap: pretty;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (min-width: 62rem) {
+  .role {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+  .aside {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+}

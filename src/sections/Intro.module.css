@@ -1,0 +1,37 @@
+.intro {
+  overflow: clip;
+  --glow:
+    radial-gradient(42% 60% at 78% 45%, rgb(var(--glow-blue) / 0.7), transparent),
+    radial-gradient(26% 40% at 98% 90%, rgb(var(--glow-ember) / 0.35), transparent);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.statement {
+  font-size: var(--t-h2);
+  max-width: 14ch;
+}
+.copy {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  border-radius: var(--r-lg);
+  font-size: var(--t-lead);
+  line-height: 1.55;
+}
+.copy p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.copy strong {
+  font-weight: 650;
+  color: var(--periwinkle);
+}
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}

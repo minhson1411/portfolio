@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(46% 62% at 20% 34%, rgb(var(--glow-blue) / 0.95), transparent),
+    radial-gradient(34% 46% at 47% 88%, rgb(var(--glow-ember) / 0.5), transparent),
+    radial-gradient(40% 60% at 92% 62%, rgb(var(--glow-ice) / 0.55), transparent),
+    var(--navy);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(to bottom, transparent, var(--navy));
+  pointer-events: none;
+}
+
+/* The oversized role, half sunk below the fold behind everything else. */
+.ghost {
+  position: absolute;
+  left: 34%;
+  bottom: -0.2em;
+  font-size: clamp(9rem, 27vw, 30rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(183 197 248 / 0.075);
+  pointer-events: none;
+  user-select: none;
+}
+
+.grid {
+  display: grid;
+  min-height: 100svh;
+  padding-top: 6.5rem;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+}
+.title {
+  font-size: var(--t-display);
+  line-height: 0.95;
+}
+.role {
+  margin-top: clamp(1.25rem, 0.8rem + 1.5vw, 2rem);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--periwinkle);
+}
+.lede {
+  margin-top: 0.75rem;
+  max-width: 42ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+}
+
+/* ---- Portrait and 3D system ---- */
+.stage {
+  position: relative;
+  height: clamp(25rem, 112vw, 36rem);
+  margin-inline: calc(var(--gutter) * -1);
+}
+.notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.note {
+  position: absolute;
+  padding: 0.7rem 1.1rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--navy);
+  background: var(--periwinkle);
+  box-shadow: 0 18px 40px -18px rgb(4 9 28 / 0.7);
+}
+.note strong {
+  font-weight: 700;
+}
+.note span {
+  display: block;
+  font-size: var(--t-micro);
+}
+.note:first-child {
+  top: 9%;
+  right: 4%;
+  rotate: 5deg;
+}
+.note:last-child {
+  /* No room beside the portrait on phones; the figure is also in Work. */
+  display: none;
+  top: 16%;
+  left: 4%;
+  rotate: -6deg;
+  background: var(--cream);
+}
+
+@media (min-width: 44rem) {
+  .note:last-child {
+    display: block;
+  }
+}
+
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    padding-top: 5rem;
+  }
+  .copy {
+    padding-block: 2rem 4rem;
+  }
+  .stage {
+    align-self: end;
+    height: min(calc(100svh - 5rem), 52rem);
+    min-height: 34rem;
+    margin-inline: -2rem -1rem;
+  }
+  .note:first-child {
+    top: 12%;
+    right: 3%;
+  }
+  .note:last-child {
+    top: 23%;
+    left: 0;
+  }
+}

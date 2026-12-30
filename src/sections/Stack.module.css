@@ -1,0 +1,117 @@
+.stack {
+  /* clip, not hidden: the 3D tower is sticky and must not be trapped. */
+  overflow: clip;
+  --glow:
+    radial-gradient(46rem 44rem at 16% 46%, rgb(var(--glow-blue) / 0.85), transparent),
+    radial-gradient(34rem 28rem at 100% 100%, rgb(var(--glow-ember) / 0.32), transparent);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* ---- 3D tower ---- */
+.scene {
+  --size: clamp(11rem, 50vw, 19rem);
+  --gap: clamp(1.9rem, 8vw, 3.4rem);
+  display: grid;
+  place-items: center;
+  height: calc(var(--size) * 1.05 + var(--gap) * 4.6);
+  perspective: 1800px;
+}
+.tower {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--gap) * 2.2)) rotateX(60deg) rotateZ(-45deg);
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.9rem 1.1rem;
+  border-radius: 20px;
+  border: 1px solid rgb(214 223 255 / 0.5);
+  background: linear-gradient(135deg, rgb(130 152 240 / 0.42), rgb(52 82 247 / 0.3));
+  /* Stacked hard shadows read as the thickness of the glass. */
+  box-shadow:
+    -1px 1px 0 rgb(183 197 248 / 0.5),
+    -2px 2px 0 rgb(183 197 248 / 0.4),
+    -4px 4px 0 rgb(120 140 230 / 0.35),
+    -26px 26px 40px -10px rgb(6 12 40 / 0.4);
+  color: var(--cream);
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transform: translateZ(calc(var(--level) * var(--gap)));
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color 0.6s var(--ease-out),
+    border-color 0.6s var(--ease-out);
+}
+
+/* ---- Layers ---- */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1.25rem;
+  font-size: var(--t-small);
+  color: var(--text-muted);
+}
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9468;
+}
+.layer {
+  padding-block: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+.title {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.caption {
+  margin: 0.5rem 0 1.25rem;
+  max-width: 52ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.layer li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: var(--t-small);
+}
+.layer .core {
+  color: var(--cream);
+  background: rgb(183 197 248 / 0.14);
+  border-color: rgb(183 197 248 / 0.4);
+}
+
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .scene {
+    position: sticky;
+    top: 5rem;
+    height: calc(100svh - 6rem);
+    max-height: 48rem;
+  }
+  .plate[data-active] {
+    transform: translateZ(calc(var(--level) * var(--gap))) translate(20%, 20%);
+    background-color: rgb(var(--glow-ember) / 0.75);
+    border-color: #ffd0bb;
+  }
+}

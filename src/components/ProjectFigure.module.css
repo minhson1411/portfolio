@@ -1,0 +1,71 @@
+.figure {
+  width: 100%;
+  height: auto;
+  max-height: 11rem;
+  overflow: visible;
+}
+.line,
+.flow,
+.stroke,
+.box,
+.grip {
+  fill: none;
+  stroke: var(--periwinkle);
+  stroke-width: 1.5;
+}
+.line {
+  stroke-opacity: 0.35;
+}
+.stroke {
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+}
+.flow {
+  stroke: var(--cream);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 150;
+  animation: flow 3.2s linear infinite;
+}
+.pane {
+  fill: rgb(183 197 248 / 0.16);
+  stroke: rgb(214 223 255 / 0.6);
+  stroke-width: 1.25;
+}
+.warmPane {
+  fill: rgb(255 148 104 / 0.45);
+  stroke: #ffb08e;
+  stroke-width: 1.25;
+}
+.solid {
+  fill: var(--periwinkle);
+}
+.dim {
+  fill: rgb(183 197 248 / 0.45);
+}
+.warm {
+  fill: #ff9468;
+}
+.box {
+  stroke: #ff9468;
+  stroke-width: 2;
+  fill: rgb(255 148 104 / 0.14);
+}
+.grip {
+  stroke: var(--cream);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow {
+    display: none;
+  }
+}

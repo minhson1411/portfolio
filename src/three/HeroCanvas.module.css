@@ -1,0 +1,30 @@
+.host {
+  position: absolute;
+  inset: 0;
+}
+
+/* Height and position mirror PORTRAIT in AgentScene.tsx, which cuts the same
+   shape out of the 3D scene. Change both together. */
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 82%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 881 / 1025;
+  transform: translateX(-50%);
+  /* The photo ends in a straight crop; dissolve it into the page. */
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 97%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.canvas[data-ready] {
+  opacity: 1;
+}
