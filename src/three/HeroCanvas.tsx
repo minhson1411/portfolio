@@ -1,34 +1,37 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { site } from '../content/site'
 import { useDeviceTier } from '../hooks/useDeviceTier'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { viewState } from '../lib/viewState'
 import styles from './HeroCanvas.module.css'
 
-const LiquidScene = lazy(() => import('./LiquidScene'))
+const AgentScene = lazy(() => import('./AgentScene'))
 
 /**
- * Owns the decision of whether the 3D layer runs at all, and keeps a styled
- * static fallback for the cases where it must not: no WebGL, or reduced motion.
+ * The portrait, plus the 3D system around it when the device can run one.
+ * Without WebGL the portrait and its glow stand on their own.
  */
 export function HeroCanvas() {
   const profile = useDeviceTier()
   const reducedMotion = useReducedMotion()
   const host = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
+  const [ready, setReady] = useState(false)
 
   const enabled = profile.tier !== 'none'
 
-  // Defer mounting the scene until the browser is idle, so the WebGL context
-  // and shader compile never compete with first contentful paint.
+  // Wait for an idle moment so WebGL never competes with first paint.
   useEffect(() => {
     if (!enabled) return
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
-    const schedule = w.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
-    const id = schedule(() => setMounted(true))
-    return () => clearTimeout(id as number)
+    if (window.requestIdleCallback) {
+      const id = window.requestIdleCallback(() => setMounted(true), { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(() => setMounted(true), 200)
+    return () => window.clearTimeout(id)
   }, [enabled])
 
-  // Stop advancing frames the moment the canvas leaves the viewport.
+  // Stop rendering frames while the scene is off screen.
   useEffect(() => {
     const el = host.current
     if (!el) return
@@ -43,12 +46,24 @@ export function HeroCanvas() {
   }, [])
 
   return (
-    <div ref={host} className={styles.host} data-ready={mounted || undefined}>
-      <div className={styles.fallback} aria-hidden="true" />
+    <div ref={host} className={styles.host}>
+      <img
+        src={site.portrait}
+        alt={`Portrait of ${site.name}`}
+        className={styles.portrait}
+        width={881}
+        height={1025}
+        decoding="async"
+      />
       {enabled && mounted && (
         <Suspense fallback={null}>
-          <div className={styles.canvas}>
-            <LiquidScene profile={profile} reducedMotion={reducedMotion} />
+          <div className={styles.canvas} data-ready={ready || undefined}>
+            <AgentScene
+              profile={profile}
+              reducedMotion={reducedMotion}
+              portrait={site.portrait}
+              onReady={() => setReady(true)}
+            />
           </div>
         </Suspense>
       )}

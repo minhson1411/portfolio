@@ -1,197 +1,140 @@
 .hero {
   position: relative;
-  min-height: 100svh;
-  display: grid;
-  align-content: center;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding: clamp(7rem, 5rem + 8vw, 10rem) var(--gutter) clamp(3.5rem, 2rem + 5vw, 6rem);
   overflow: clip;
+  background:
+    radial-gradient(46% 62% at 20% 34%, rgb(var(--glow-blue) / 0.95), transparent),
+    radial-gradient(34% 46% at 47% 88%, rgb(var(--glow-ember) / 0.5), transparent),
+    radial-gradient(40% 60% at 92% 62%, rgb(var(--glow-ice) / 0.55), transparent),
+    var(--navy);
 }
-
-/* The mass sits behind and to the right of the statement on wide screens, so it
-   never competes with the type. On narrow screens it drops behind the copy at
-   reduced presence. */
-.canvasFrame {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.canvasFrame::after {
-  /* Softens the canvas into the page on the two edges that matter: the left,
-     where it meets the statement, and the top, where it would otherwise run
-     into the navigation. The mass reads as emerging from the page rather than
-     as an embedded viewport. */
+.hero::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to bottom,
-      var(--ground) 0%,
-      color-mix(in srgb, var(--ground) 62%, transparent) 9%,
-      transparent 22%
-    ),
-    linear-gradient(
-      to right,
-      var(--ground) 0%,
-      color-mix(in srgb, var(--ground) 55%, transparent) 24%,
-      transparent 46%
-    );
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(to bottom, transparent, var(--navy));
   pointer-events: none;
+}
+
+/* The oversized role, half sunk below the fold behind everything else. */
+.ghost {
+  position: absolute;
+  left: 34%;
+  bottom: -0.2em;
+  font-size: clamp(9rem, 27vw, 30rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(183 197 248 / 0.075);
+  pointer-events: none;
+  user-select: none;
+}
+
+.grid {
+  display: grid;
+  min-height: 100svh;
+  padding-top: 6.5rem;
 }
 
 .copy {
   position: relative;
-  z-index: var(--z-content);
-  max-width: 44rem;
-  will-change: transform, opacity;
+  z-index: 2;
 }
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
-}
-
-.dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
 .title {
   font-size: var(--t-display);
-  margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  line-height: 0.95;
 }
-
-.titleLine {
-  display: block;
+.role {
+  margin-top: clamp(1.25rem, 0.8rem + 1.5vw, 2rem);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--periwinkle);
 }
-
 .lede {
+  margin-top: 0.75rem;
+  max-width: 42ch;
   font-size: var(--t-lead);
-  line-height: 1.42;
-  color: var(--ink-soft);
-  max-width: 34ch;
+  line-height: 1.5;
   text-wrap: pretty;
-  margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3rem);
 }
-
 .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
-}
-
-.primary {
-  display: inline-flex;
-  align-items: center;
   gap: 0.75rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--ink-invert);
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  /* No transform here: the magnetic hook owns this element's transform, and a
-     CSS hover translate would be clobbered by it mid-interaction. */
-  transition: background var(--dur) var(--ease-out);
+  margin-top: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
 }
 
-.primary:hover {
-  background: var(--accent);
-}
-
-.secondary {
+/* ---- Portrait and 3D system ---- */
+.stage {
   position: relative;
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  padding-block: 0.3rem;
-  transition: color var(--dur-fast) var(--ease-out);
+  height: clamp(25rem, 112vw, 36rem);
+  margin-inline: calc(var(--gutter) * -1);
 }
-
-.secondary::after {
-  content: '';
+.notes {
   position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: currentColor;
-  transform-origin: right;
-  transition: transform var(--dur) var(--ease-out);
+  inset: 0;
+  pointer-events: none;
+}
+.note {
+  position: absolute;
+  padding: 0.7rem 1.1rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--navy);
+  background: var(--periwinkle);
+  box-shadow: 0 18px 40px -18px rgb(4 9 28 / 0.7);
+}
+.note strong {
+  font-weight: 700;
+}
+.note span {
+  display: block;
+  font-size: var(--t-micro);
+}
+.note:first-child {
+  top: 9%;
+  right: 4%;
+  rotate: 5deg;
+}
+.note:last-child {
+  /* No room beside the portrait on phones; the figure is also in Work. */
+  display: none;
+  top: 16%;
+  left: 4%;
+  rotate: -6deg;
+  background: var(--cream);
 }
 
-.secondary:hover {
-  color: var(--ink);
-}
-
-.secondary:hover::after {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.meta {
-  position: relative;
-  z-index: var(--z-content);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: clamp(3rem, 2rem + 5vw, 6rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-soft);
-}
-
-.metaItem {
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  color: var(--ink-muted);
+@media (min-width: 44rem) {
+  .note:last-child {
+    display: block;
+  }
 }
 
 @media (min-width: 62rem) {
-  .canvasFrame {
-    inset: 4% -8% 2% 42%;
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    padding-top: 5rem;
   }
-  .meta {
-    max-width: 44rem;
-  }
-}
-
-@media (max-width: 61.99rem) {
-  /* Narrow screens get a deliberately different composition rather than the
-     desktop one squeezed down: the mass takes the top band at full presence,
-     the statement sits below it, and the two never overlap. */
-  .hero {
-    align-content: end;
-    padding-top: max(44vh, 19rem);
-  }
-
-  .canvasFrame {
-    inset: 0 -14% auto -14%;
-    height: 50vh;
-  }
-
-  .canvasFrame::after {
-    background: linear-gradient(to bottom, transparent 38%, var(--ground) 94%);
-  }
-
-  .meta {
-    margin-top: clamp(2rem, 1.5rem + 3vw, 3rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .copy {
-    will-change: auto;
+    padding-block: 2rem 4rem;
+  }
+  .stage {
+    align-self: end;
+    height: min(calc(100svh - 5rem), 52rem);
+    min-height: 34rem;
+    margin-inline: -2rem -1rem;
+  }
+  .note:first-child {
+    top: 12%;
+    right: 3%;
+  }
+  .note:last-child {
+    top: 23%;
+    left: 0;
   }
 }
