@@ -19,22 +19,35 @@ export function Experience() {
           {roles.map((role) => (
             <li key={role.id} className={styles.role}>
               <div className={styles.aside}>
-                <img
-                  src={role.logo}
-                  alt={`${role.company} logo`}
-                  className={styles.logo}
-                  width={64}
-                  height={64}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {role.logo ? (
+                  <img
+                    src={role.logo}
+                    alt={`${role.company} logo`}
+                    className={styles.logo}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className={`${styles.logo} ${styles.monogram}`} aria-hidden="true">
+                    {role.company
+                      .split(' ')
+                      .map((word) => word[0])
+                      .join('')}
+                  </span>
+                )}
                 <div>
                   <h3 className={styles.company}>{role.company}</h3>
                   <p className={styles.title}>{role.title}</p>
                   <p className={styles.period}>
                     {role.period}
-                    <br />
-                    {role.location}
+                    {role.location && (
+                      <>
+                        <br />
+                        {role.location}
+                      </>
+                    )}
                   </p>
                 </div>
               </div>

@@ -1,0 +1,148 @@
+.systems {
+  /* clip, not hidden: the stage is sticky and must not be trapped. */
+  overflow: clip;
+  padding-bottom: 0;
+  --glow:
+    radial-gradient(56rem 60rem at 78% 22%, rgb(var(--glow-blue) / 0.62), transparent),
+    radial-gradient(40rem 44rem at 100% 48%, rgb(var(--glow-ember) / 0.3), transparent),
+    radial-gradient(60rem 60rem at 70% 74%, rgb(var(--glow-blue) / 0.6), transparent);
+}
+.track {
+  position: relative;
+}
+
+/* ---- Stage ---- */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s var(--ease-out);
+  pointer-events: none;
+}
+.canvas[data-ready] {
+  opacity: 1;
+}
+.switcher {
+  display: none;
+}
+
+/* ---- Copy ---- */
+.steps {
+  position: relative;
+  z-index: var(--z-content);
+  /* Pull the copy up over the stage, and let clicks through to it. */
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.step {
+  display: flex;
+  align-items: flex-end;
+  min-height: 130vh;
+  min-height: 130svh;
+  padding-bottom: 18svh;
+}
+.copy {
+  pointer-events: auto;
+  padding: 1.4rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-lg);
+  background: rgb(24 37 68 / 0.9);
+}
+.title {
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.body {
+  margin-top: 1rem;
+  max-width: 48ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.proof {
+  margin-block: 1.25rem 1rem;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--periwinkle);
+}
+
+/* The avatar's card is the longest; keep it clear of the face. */
+@media (max-aspect-ratio: 21 / 20) {
+  .track:not([data-flat]) .copy[data-system='avatar'] {
+    font-size: var(--t-small);
+  }
+  .track:not([data-flat]) .copy[data-system='avatar'] > ul {
+    display: none;
+  }
+}
+
+/* ---- No WebGL ---- */
+.track[data-flat] {
+  padding-bottom: var(--section-y);
+}
+.track[data-flat] .steps {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0;
+}
+.track[data-flat] .step {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+/* Matches the wide layout in SystemsScene.tsx, which switches on shape. */
+@media (min-width: 48rem) and (min-aspect-ratio: 21 / 20) {
+  .track:not([data-flat]) .step {
+    align-items: center;
+    padding-bottom: 0;
+  }
+  .track:not([data-flat]) .copy {
+    width: 38%;
+    max-width: 32rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .body {
+    font-size: var(--t-lead);
+  }
+  .switcher {
+    position: absolute;
+    left: 50%;
+    bottom: 1.75rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    transform: translateX(-50%);
+  }
+  .switcher button {
+    min-height: 2.75rem;
+    padding-inline: 1.15rem;
+    border-radius: 999px;
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+  .switcher button:hover {
+    color: var(--cream);
+  }
+  .switcher button[aria-current] {
+    color: var(--navy);
+    background: var(--cream);
+  }
+}

@@ -1,15 +1,13 @@
-// Projects derived from the experience bullets in experience.ts. Every summary
-// line is a condensation of text that already existed on the previous site — no
-// project, client, metric or technology here is new. `roleId` links each project
-// back to the job it was built in, and the full original bullets remain intact
-// in the experience section.
+// Projects condensed from the experience bullets in experience.ts, plus personal
+// projects. `roleId` links a project to the job it belongs to; personal projects
+// have none.
 
 export type Project = {
   id: string
   index: string
   title: string
-  /** Role id in experience.ts this project was built in. */
-  roleId: string
+  /** Role id in experience.ts this project belongs to, if any. */
+  roleId?: string
   org: string
   year: string
   /** One-line positioning, condensed from the source bullet. */
@@ -20,16 +18,32 @@ export type Project = {
   /** Longer description, condensed from the source bullet(s). */
   detail: string
   href?: string
+  /** Text for the `href` link. */
+  linkLabel?: string
 }
 
 export const featured: Project[] = [
   {
-    id: 'rag-platform',
+    id: 'device-copilot',
     index: '01',
+    title: 'Medical Device AI Copilot',
+    roleId: 'epic-medical',
+    org: 'Epic Medical',
+    year: '2026 — Present',
+    summary:
+      'A production copilot that guides clinicians through medical device troubleshooting by chat, voice and QR scan.',
+    metric: { value: '~17×', label: 'lower response latency' },
+    stack: ['LangGraph', 'LangChain', 'Claude', 'AWS Bedrock', 'ChromaDB', 'PostgreSQL', 'FastAPI', 'WebRTC', 'Amazon Polly'],
+    detail:
+      'A master agent routes each request to specialised agents powered by Claude on AWS Bedrock. Answers come from verified, clinician-approved content through semantic vector search. Deterministic fast paths and a lightweight decision model cut AI decision cost by about 95%, and an evaluation framework held accuracy at 99% across multi-turn production scenarios. A real-time voice pipeline keeps it hands-free at the bedside.',
+  },
+  {
+    id: 'rag-platform',
+    index: '02',
     title: 'Enterprise RAG Platform',
     roleId: 'techvify',
     org: 'Techvify Software',
-    year: '2024 — Present',
+    year: '2024 — 2026',
     summary:
       'A production retrieval-augmented generation platform for querying heterogeneous enterprise documents.',
     metric: { value: '2,000+', label: 'users in production' },
@@ -38,8 +52,22 @@ export const featured: Project[] = [
       'A document intelligence pipeline ingests, parses, chunks and embeds PDF, DOCX, Excel and PowerPoint files into Azure Cosmos DB NoSQL with Vector Search, with raw documents in Azure Blob Storage. A Master Agent orchestration layer analyses user intent and routes requests across specialised RAG, SQL, Summary, In-depth Analysis and Web Search agents. FastAPI services stream token-level responses over Server-Sent Events with contextual source citations.',
   },
   {
+    id: 'event-platform',
+    index: '03',
+    title: 'High-Throughput Event Processing & Transaction Platform',
+    roleId: 'epic-medical',
+    org: 'Epic Medical (independent project)',
+    year: '2026',
+    summary:
+      'A distributed Rust platform for high-volume business transactions and asynchronous workloads.',
+    metric: null,
+    stack: ['Rust', 'Tokio', 'Axum', 'Apache Kafka', 'Redis', 'PostgreSQL', 'SQLx', 'Docker', 'OpenTelemetry', 'AWS ECS'],
+    detail:
+      'Tokio channels, bounded queues and backpressure coordinate concurrent work. Kafka consumer groups with idempotent consumers keep events ordered per entity, while Redis locks with unique tokens and PostgreSQL row-level locking prevent conflicting transactions. A transactional outbox with retry and recovery makes delivery reliable, and OpenTelemetry tracing exposes bottlenecks.',
+  },
+  {
     id: 'recruitment',
-    index: '02',
+    index: '04',
     title: 'AI Recruitment & Candidate Matching',
     roleId: 'omigroup',
     org: 'OmiGroup',
@@ -53,7 +81,7 @@ export const featured: Project[] = [
   },
   {
     id: 'scorecard',
-    index: '03',
+    index: '05',
     title: 'Golf Scorecard Recognition',
     roleId: 'omigroup',
     org: 'OmiGroup',
@@ -66,8 +94,23 @@ export const featured: Project[] = [
       'Designed and deployed as a production computer vision service, scaled to support over 4,000 active users.',
   },
   {
+    id: 'workday-planner',
+    index: '06',
+    title: 'Workday Planner',
+    org: 'Personal project',
+    year: '2026',
+    summary:
+      'A daily planner and time tracker that turns remote work sessions into a clear weekly report.',
+    metric: null,
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Recharts', 'Vercel'],
+    detail:
+      'Plan tasks into time blocks, track work sessions with one click, and get an alarm when a block starts or ends. Reports compare planned and actual hours, with category splits, productivity trends and per-task breakdowns. Row Level Security keeps each user’s data private, and database constraints rule out overlapping sessions.',
+    href: 'https://workday-planner-five.vercel.app/',
+    linkLabel: 'Open the app',
+  },
+  {
     id: 'palm-search',
-    index: '04',
+    index: '07',
     title: 'Palm Line Search Service',
     roleId: 'eastgate',
     org: 'Eastgate Software',
@@ -81,7 +124,7 @@ export const featured: Project[] = [
   },
   {
     id: 'chatbot-milvus',
-    index: '05',
+    index: '08',
     title: 'Real-Time Chatbot AI Integration',
     roleId: 'rikai',
     org: 'Rikai Mind',
@@ -95,7 +138,7 @@ export const featured: Project[] = [
   },
   {
     id: 'grasp-detection',
-    index: '06',
+    index: '09',
     title: 'One-stage Robotic Grasp Detection',
     roleId: 'rikai',
     org: 'Published research',
@@ -107,6 +150,7 @@ export const featured: Project[] = [
     detail:
       'Nguyen Van Giang, Nguyen Minh Son, Kieu Anh Van, Tran Cat Khanh, Pham Ngoc Minh, Dinh Viet Sang — presented at The 15th IEEE International Conference on Knowledge and Systems Engineering (KSE2023).',
     href: 'https://drive.google.com/file/d/1MUMNBPvSr69QhekBXYdfEw6rRptVOYIF/view?usp=sharing',
+    linkLabel: 'Read the paper',
   },
 ]
 
@@ -165,15 +209,6 @@ export const alsoBuilt: Pick<Project, 'id' | 'title' | 'org' | 'roleId' | 'stack
     stack: ['Scrapy', 'Selenium', 'Beautiful Soup', 'PySpark'],
     summary:
       'Systematic crawling and batch processing of logo images to enrich text-to-logo generator training data.',
-  },
-  {
-    id: 'trash-volume',
-    title: 'Trash Volume Estimation',
-    org: 'Rikai Mind',
-    roleId: 'rikai',
-    stack: ['Depth estimation', 'Keypoint R-CNN'],
-    summary:
-      'Depth estimation, keypoint detection and volume estimation combined to measure trash volume from images.',
   },
   {
     id: 'serial-number',

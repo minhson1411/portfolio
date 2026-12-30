@@ -37,6 +37,7 @@ export const site = {
 
 export const nav = [
   { label: 'Index', href: '#top', id: 'top' },
+  { label: 'Agents', href: '#agents', id: 'agents' },
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Stack', href: '#stack', id: 'stack' },

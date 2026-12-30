@@ -13,6 +13,74 @@ function routes(paths: string[]) {
 }
 
 const figures: Record<string, ReactNode> = {
+  // Chat, voice and QR in; a master agent; one verified answer out.
+  'device-copilot': (
+    <>
+      {routes(['M74 28C122 28 116 80 158 80', 'M74 80H158', 'M74 132C122 132 116 80 158 80', 'M202 80H254'])}
+      {[28, 80, 132].map((y) => (
+        <rect key={y} x="30" y={y - 18} width="44" height="36" rx="9" className={styles.pane} />
+      ))}
+      <path d="M41 24h22M41 32h13" className={styles.stroke} />
+      <path d="M42 76v8M48 71v18M54 74v12M60 77v6" className={styles.stroke} />
+      {[[43, 123], [54, 123], [43, 134]].map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="7" height="7" rx="1.5" className={styles.solid} />
+      ))}
+      <rect x="55" y="135" width="5" height="5" rx="1" className={styles.dim} />
+      <circle cx="180" cy="80" r="22" className={styles.pane} />
+      <circle cx="180" cy="80" r="8" className={styles.warm} />
+      <rect x="254" y="30" width="78" height="100" rx="10" className={styles.pane} />
+      <path d="M266 74h12l7-18 12 36 8-18h15" className={styles.stroke} />
+      <path d="M268 112h34" className={styles.stroke} />
+    </>
+  ),
+  // Events ordered across partitions, then committed under one lock.
+  'event-platform': (
+    <>
+      {routes([
+        'M34 32H218C246 32 242 80 268 80',
+        'M34 80H268',
+        'M34 128H218C246 128 242 80 268 80',
+      ])}
+      {[32, 80, 128].map((y, row) => (
+        <g key={y}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect
+              key={i}
+              x={62 + i * 30}
+              y={y - 13}
+              width="26"
+              height="26"
+              rx="5"
+              className={i === 4 - row ? styles.warmPane : styles.pane}
+            />
+          ))}
+          <circle cx="30" cy={y} r="6" className={styles.solid} />
+        </g>
+      ))}
+      <path d="M268 54v52c0 6 14 11 32 11s32-5 32-11V54" className={styles.pane} />
+      <ellipse cx="300" cy="54" rx="32" ry="11" className={styles.pane} />
+      <path d="M293 84v-5a7 7 0 0 1 14 0v5" className={styles.stroke} />
+      <rect x="289" y="84" width="22" height="17" rx="4" className={styles.warm} />
+    </>
+  ),
+  // Tracked sessions on a day's timeline, summed into a weekly report.
+  'workday-planner': (
+    <>
+      <rect x="22" y="18" width="172" height="124" rx="10" className={styles.pane} />
+      {[49, 80, 111].map((y) => (
+        <path key={y} d={`M22 ${y}H194`} className={styles.line} />
+      ))}
+      {[[36, 27, 58], [76, 58, 72], [56, 89, 46], [122, 120, 54]].map(([x, y, w], i) => (
+        <rect key={y} x={x} y={y} width={w} height="13" rx="4" className={i === 1 ? styles.warm : styles.solid} />
+      ))}
+      <path d="M130 18V142" className={styles.stroke} />
+      {routes(['M194 80H232'])}
+      <path d="M232 138H338" className={styles.stroke} />
+      {[44, 72, 58, 92, 66].map((h, i) => (
+        <rect key={i} x={238 + i * 20} y={138 - h} width="13" height={h} rx="3" className={i === 3 ? styles.warmPane : styles.pane} />
+      ))}
+    </>
+  ),
   // Documents in, one orchestrator, five specialist agents.
   'rag-platform': (
     <>

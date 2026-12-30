@@ -43,7 +43,7 @@ src/
 ├── content/      All resume text as typed data: edit here to change the site
 ├── sections/     One component per page section
 ├── components/   Nav, contact form, project diagrams, reveal animation
-├── three/        Hero portrait and the 3D scene around it
+├── three/        Hero scene, and the agent-systems scene (systemShapes.ts holds its shapes)
 ├── hooks/        Reduced motion, device tier, card tilt, magnetic button
 ├── lib/          Scroll, pointer, contact request
 └── styles/       Design tokens and global styles
@@ -58,4 +58,8 @@ legacy/           The previous static site, kept for reference
   size, update both `HeroCanvas.module.css` and `PORTRAIT` in `AgentScene.tsx`.
 - three.js loads after first paint and stops rendering when off screen. Without
   WebGL the portrait is shown on its own.
+- The agent-systems copy is in `content/systems.ts`. Its order must match the
+  shapes in `three/systemShapes.ts`. The avatar plays
+  `assets/audio/avatar-voice.wav`; if you replace it, update `avatarScript` to
+  match the new words.
 - `prefers-reduced-motion` stops the 3D movement, reveals and card tilt.

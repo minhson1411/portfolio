@@ -157,6 +157,10 @@
   .cell:nth-child(4) {
     grid-column: span 7;
   }
+  /* An odd card out fills its row instead of leaving a gap. */
+  .cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 80rem) {
   .alsoList {

@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: Project }) {
         </ul>
         {project.href && (
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="text-link">
-            Read the paper
+            {project.linkLabel ?? 'View project'}
           </a>
         )}
       </div>
@@ -46,8 +46,8 @@ export function Work() {
     <section className={`section ${styles.work}`} id="work" aria-labelledby="work-title">
       <div className="shell">
         <SectionHead title="Systems, shipped." id="work-title">
-          Every project below is drawn from the roles in the experience section. Figures are the
-          ones recorded there.
+          Work from the roles in the experience section, alongside personal projects and published
+          research.
         </SectionHead>
 
         <div className={styles.grid}>

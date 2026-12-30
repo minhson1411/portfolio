@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './sections/Hero'
 import { Intro } from './sections/Intro'
+import { Systems } from './sections/Systems'
 import { Work } from './sections/Work'
 import { Experience } from './sections/Experience'
 import { Stack } from './sections/Stack'
@@ -33,6 +34,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Intro />
+        <Systems />
         <Work />
         <Experience />
         <Stack />

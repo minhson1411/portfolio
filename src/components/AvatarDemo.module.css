@@ -1,0 +1,11 @@
+.demo {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.script {
+  max-width: 46ch;
+  color: var(--periwinkle);
+  text-wrap: pretty;
+}

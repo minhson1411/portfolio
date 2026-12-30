@@ -1,8 +1,8 @@
 // Technologies are organised as the layers of a production AI system rather than
 // as one flat list. Nothing here is invented: every entry appears either in the
 // previous site's "Frequently used" icon row (marked `core: true`, matching the
-// original 16) or in the experience bullets, which are reproduced verbatim in
-// experience.ts. `from` records where an item is evidenced.
+// original 16) or in the experience bullets and projects in
+// experience.ts and projects.ts. `from` records where an item is evidenced.
 
 export type Tech = {
   name: string
@@ -33,7 +33,6 @@ export const layers: Layer[] = [
       { name: 'YOLOv7', from: ['omigroup'] },
       { name: 'YOLOv5 OBB', from: ['eastgate'] },
       { name: 'ResNet101', from: ['eastgate'] },
-      { name: 'Keypoint R-CNN', from: ['rikai'] },
       { name: 'MMOCR', from: ['eastgate'] },
       { name: 'PaddleOCR', from: ['omigroup'] },
       { name: 'TensorRT', from: ['eastgate'] },
@@ -45,10 +44,13 @@ export const layers: Layer[] = [
     title: 'Reasoning',
     caption: 'LLM orchestration, multi-agent workflows and prompt systems.',
     items: [
-      { name: 'LangGraph', from: ['techvify'] },
-      { name: 'LangChain', from: ['techvify'] },
-      { name: 'Multi-agent orchestration', from: ['techvify'] },
-      { name: 'RAG', from: ['techvify'] },
+      { name: 'LangGraph', from: ['epic-medical', 'techvify'] },
+      { name: 'LangChain', from: ['epic-medical', 'techvify'] },
+      { name: 'Multi-agent orchestration', from: ['epic-medical', 'techvify'] },
+      { name: 'RAG', from: ['epic-medical', 'techvify'] },
+      { name: 'Claude', from: ['epic-medical'] },
+      { name: 'AWS Bedrock', from: ['epic-medical'] },
+      { name: 'LLM evaluation', from: ['epic-medical'] },
       { name: 'GPT-4 API', from: ['omigroup'] },
       { name: 'Gemini', from: ['omigroup'] },
       { name: 'Prompt templates', from: ['techvify'] },
@@ -61,10 +63,12 @@ export const layers: Layer[] = [
     caption: 'Embeddings, vector stores and semantic search at production scale.',
     items: [
       { name: 'Azure Cosmos DB Vector Search', from: ['techvify'] },
+      { name: 'ChromaDB', from: ['epic-medical'] },
+      { name: 'Cohere embeddings', from: ['epic-medical'] },
       { name: 'Milvus', from: ['rikai'] },
       { name: 'Faiss', from: ['eastgate'] },
       { name: 'MongoDB', core: true },
-      { name: 'PostgreSQL', from: ['omigroup'] },
+      { name: 'PostgreSQL', from: ['epic-medical', 'omigroup'] },
       { name: 'MySQL', core: true, from: ['omigroup'] },
     ],
   },
@@ -74,8 +78,13 @@ export const layers: Layer[] = [
     title: 'Services',
     caption: 'APIs and interfaces that put models in front of real users.',
     items: [
-      { name: 'FastAPI', from: ['techvify', 'omigroup', 'rikai'] },
-      { name: 'Server-Sent Events', from: ['techvify'] },
+      { name: 'FastAPI', from: ['epic-medical', 'techvify', 'omigroup', 'rikai'] },
+      { name: 'Server-Sent Events', from: ['epic-medical', 'techvify'] },
+      { name: 'WebRTC', from: ['epic-medical'] },
+      { name: 'Amazon Polly', from: ['epic-medical'] },
+      { name: 'Rust', from: ['epic-medical'] },
+      { name: 'Tokio', from: ['epic-medical'] },
+      { name: 'Axum', from: ['epic-medical'] },
       { name: 'Flask', core: true },
       { name: 'Spring Boot', from: ['omigroup'] },
       { name: 'Angular', from: ['omigroup'] },
@@ -91,7 +100,8 @@ export const layers: Layer[] = [
     caption: 'Ingestion, streaming and batch pipelines feeding the models.',
     items: [
       { name: 'Airflow', core: true, from: ['rikai'] },
-      { name: 'Kafka', core: true, from: ['rikai'] },
+      { name: 'Kafka', core: true, from: ['epic-medical', 'rikai'] },
+      { name: 'Redis', from: ['epic-medical'] },
       { name: 'Spark', core: true },
       { name: 'PySpark', from: ['rikai'] },
       { name: 'Scrapy', from: ['rikai'] },
@@ -105,10 +115,11 @@ export const layers: Layer[] = [
     title: 'Runtime',
     caption: 'Where it all ships, scales and stays up.',
     items: [
-      { name: 'AWS', core: true, from: ['omigroup', 'rikai'] },
+      { name: 'AWS', core: true, from: ['epic-medical', 'omigroup', 'rikai'] },
       { name: 'Azure', from: ['techvify'] },
       { name: 'Azure Blob Storage', from: ['techvify'] },
-      { name: 'Docker', core: true },
+      { name: 'Docker', core: true, from: ['epic-medical'] },
+      { name: 'OpenTelemetry', from: ['epic-medical'] },
       { name: 'Kubernetes', core: true },
       { name: 'Git / GitHub', core: true },
       { name: 'Jupyter', core: true },

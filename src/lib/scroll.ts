@@ -44,13 +44,17 @@ export function initScroll(): () => void {
   }
 }
 
-export function scrollTo(target: string | HTMLElement) {
+export function scrollTo(target: string | HTMLElement, center = false) {
   if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: 1.2, force: true })
+    const height = center && typeof target !== 'string' ? target.offsetHeight : window.innerHeight
+    lenis.scrollTo(target, { offset: (height - window.innerHeight) / 2, duration: 1.2, force: true })
     return
   }
   const el = typeof target === 'string' ? document.querySelector(target) : target
-  el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  el?.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: center ? 'center' : 'start',
+  })
 }
 
 export { gsap, ScrollTrigger }

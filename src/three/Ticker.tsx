@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import { gsap } from '../lib/scroll'
 import { dampPointer } from '../lib/pointer'
-import { viewState } from '../lib/viewState'
 
 /**
  * The Canvas runs on demand and is driven from GSAP's ticker, so Lenis,
@@ -12,16 +11,18 @@ import { viewState } from '../lib/viewState'
  * Demand rather than "never": R3F still owns resize, so the drawing buffer
  * tracks the element and DPR instead of staying at its default size.
  */
-export function Ticker() {
+export function Ticker({ visible }: { visible: () => boolean }) {
   const invalidate = useThree((s) => s.invalidate)
 
   useEffect(() => {
     const tick = () => {
+      if (!visible()) return
       dampPointer()
-      if (viewState.canvasVisible) invalidate()
+      invalidate()
     }
     gsap.ticker.add(tick)
     return () => gsap.ticker.remove(tick)
+    // `visible` only reads shared state, so its identity does not matter.
   }, [invalidate])
 
   return null
